@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% block title %} Пациент # {{ patient['number'] }} от {{ patient['date'] }} {% endblock %}</h2>
+<span class="badge bg-warning">{{ patient['deal_type'] }}</span>
+{% if not patient['deal_status'] %}
+<span class="badge bg-success"> зарегистрирован </span>
+{% else %}
+<span class="badge bg-danger"> услуга оказана </span>
+{% endif %}
+<hr>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">Позиция</th>
+            <th scope="col">Значение</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>ФИО пациента</td>
+            <td>{{ patient['patient_name'] }}</td>
+        </tr>
+        <tr>
+            <td>Email</td>
+            <td>{{ patient['email'] }}</td>
+        </tr>
+        <tr>
+            <td>Контактный телефон</td>
+            <td>{{ patient['phone_number'] }}</td>
+        </tr>
+        <tr>
+            <td>Номер паспорта</td>
+            <td>{{ patient['passport_number'] }}</td>
+        </tr>
+        <tr>
+            <td>Номер страховки</td>
+            <td>{{ patient['insurance_number'] }}</td>
+        </tr>
+        <tr>
+            <td>Предоставляемая услуга</td>
+            <td>Название услуги: {{ patient['service_name'] }}, вид услуги: {{ patient['type_service'] }}</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="row">
+    <div class="col-auto">
+        <a href="/services">
+            <button type="submit" class="btn btn-secondary"><i class="bi-clipboard-heart-fill"></i> Перейти к услугам</button>
+        </a>
+    </div>
+    <div class="col-auto">
+        <a href="{{ url_for('contract', contract_id=patient['id_contract']) }}">
+            <button type="submit" class="btn btn-secondary"><i class="bi-file-medical-fill"></i> Перейти к приему</button>
+        </a>
+    </div>
+</div>
+
+{% endblock %}

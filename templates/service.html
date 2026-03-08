@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% block title %} Услуга # {{ service['name'] }} {% endblock %}</h2>
+<hr>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">Позиция</th>
+            <th scope="col">Значение</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Название услуги</td>
+            <td>{{ service['service_name'] }}</td>
+        </tr>
+        <tr>
+            <td>Описание услугиа</td>
+            <td>{{ service['description'] }}</td>
+        </tr>
+        <tr>
+            <td>Вид услуги</td>
+            <td>{{ service['type_service'] }}</td>
+        </tr>
+        <tr>
+            <td>Рекомендации</td>
+            <td>{{ service['recommendations'] }}</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="row">
+    <div class="col-auto">
+        <a href="/patients">
+            <button type="submit" class="btn btn-secondary"><i class="bi-clipboard-heart-fill"></i> Перейти к пациентам</button>
+        </a>
+    </div>
+    <div class="col-auto">
+        <a href="{{ url_for('contract', contract_id=service['id_contract']) }}">
+            <button type="submit" class="btn btn-secondary"><i class="bi-file-medical-fill"></i> Перейти к приемам</button>
+        </a>
+    </div>
+</div>
+
+{% endblock %}

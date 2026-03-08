@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{% block title %} Добавление новой услуги {% endblock %}</h1>
+<br>
+<form method="post" class="px-4">
+    <div class="row mb-4">
+        <label for="service_name" class="col-sm-3 col-form-label">Название услуги</label>
+        <div class="col-sm-8">
+            <input type="text" class="form-control" name="service_name" value="{{ request.form['service_name'] }}" placeholder="Введите название услуги...">
+        </div>
+    </div>
+    <div class="row mb-3">
+        <label for="description" class="col-sm-3 col-form-label">Описание услуги</label>
+        <div class="col-sm-8">
+            <input type="text" class="form-control" name="description" value="{{ request.form['description'] }}" placeholder="Введите описание услуги...">
+        </div>
+    </div>
+    <div class="row mb-3">
+        <label for="type_service" class="col-sm-3 col-form-label">Вид услуги</label>
+        <div class="col-sm-8">
+            <input type="text" class="form-control" name="type_service" value="{{ request.form['type_service'] }}" placeholder="Введите вид сулуги...">
+        </div>
+    </div>
+        <div class="row mb-3">
+            <label for="recommendations" class="col-sm-3 col-form-label">Рекомендации</label>
+                 <div class="col-sm-2">
+             <input type="text" class="form-control" name="recommendations" value="{{ request.form['recommendations'] }}" placeholder="Введите рекомендации...">
+        </div>
+        </div>
+    <button type="submit" class="btn btn-primary"><i class="bi-clipboard-heart-fill"></i> Добавить услугу</button>
+</form>
+
+{% endblock %}

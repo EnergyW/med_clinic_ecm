@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{% block title %} Текущие пациенты {% endblock %}</h1>
+
+<div class="container mt-5 mb-3">
+    <div class="row">
+        {% for patient in patients %}
+        <div class="col-md-4">
+            <div class="card p-3 mb-2 border-primary">
+                <div class="card-header">
+                    <a href="{{ url_for('patient', patient_id=patient['id_patient']) }}">>
+                        <b>Пациент по договору # {{ patient['number'] }} от {{ patient['date'] }}</b>
+                    </a>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ patient['patient_name'] }} <span class="badge bg-primary">
+                        Номер телефона: {{ patient['phone_number'] }}</span></h5>
+                    <span class="badge bg-success">Email: {{ patient['email'] }}</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

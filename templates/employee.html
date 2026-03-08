@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% block title %} Сотрудник # {{ employee['name'] }} {% endblock %}</h2>
+<hr>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">Позиция</th>
+            <th scope="col">Значение</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>ФИО сотрудника</td>
+            <td>{{ employee['name'] }}</td>
+        </tr>
+        <tr>
+            <td>Электронная почта</td>
+            <td>{{ employee['email'] }}</td>
+        </tr>
+        <tr>
+            <td>Номер телефона</td>
+            <td>{{ employee['phone_number'] }}</td>
+        </tr>
+        <tr>
+            <td>Должность</td>
+            <td>{{ employee['position'] }}</td>
+        </tr>
+        </tr>
+            <td>Отдел</td>
+            <td>{{ employee['department'] }}</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="row">
+    <div class="col-auto">
+        <a href="/patients">
+            <button type="submit" class="btn btn-secondary"><i class="bi-person-vcard-fill"></i> Перейти к пациентам</button>
+        </a>
+    </div>
+    </div>
+    <div class="col-auto">
+        <a href="/services">
+            <button type="submit" class="btn btn-secondary"><i class="bi-clipboard-heart-fill"></i> Перейти к услугам</button>
+        </a>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{% block title %} Добавление нового пациента {% endblock %}</h1>
+<br>
+<form method="post" class="px-4">
+    <div class="row mb-4">
+        <label for="patient_name" class="col-sm-3 col-form-label">ФИО пациента</label>
+        <div class="col-sm-8">
+            <input type="text" class="form-control" name="patient_name" value="{{ request.form['patient_name'] }}" placeholder="Введите ФИО пациента...">
+        </div>
+    </div>
+    <div class="row mb-3">
+        <label for="email" class="col-sm-3 col-form-label">Email</label>
+        <div class="col-sm-8">
+            <input type="text" class="form-control" name="email" value="{{ request.form['email'] }}" placeholder="Введите email пациента...">
+        </div>
+    </div>
+    <div class="row mb-3">
+        <label for="phone_number" class="col-sm-3 col-form-label">Контактный телефон</label>
+        <div class="col-sm-8">
+            <input type="textarea" class="form-control" name="phone_number" value="{{ request.form['phone_number'] }}" placeholder="Введите контактный телефон пациента...">
+        </div>
+    </div>
+    <div class="row mb-3">
+        <label for="passport_number" class="col-sm-3 col-form-label">Номер паспорта</label>
+        <div class="col-sm-8">
+            <input type="textarea" class="form-control" name="passport_number" value="{{ request.form['passport_number'] }}" placeholder="Введите номер паспорта пациента...">
+        </div>
+    </div>
+    <div class="row mb-3">
+        <label for="insurance_number" class="col-sm-3 col-form-label">Номер страховки</label>
+        <div class="col-sm-8">
+            <input type="textarea" class="form-control" name="insurance_number" value="{{ request.form['insurance_number'] }}" placeholder="Введите номер страховки пациента...">
+        </div>
+    </div>
+    <div class="row mb-3">
+        <label for="owner" class="col-sm-3 col-form-label">Услуга</label>
+        <div class="col-sm-8">
+            <select class="form-select" name="owner">
+                <option value='0'>Услуга...</option>
+                {% for c in services %}
+                    <option value={{c.id_service}}>{{c.service_name}}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary"><i class="bi-person-vcard-fill"></i> Добавить пациента</button>
+</form>
+
+{% endblock %}

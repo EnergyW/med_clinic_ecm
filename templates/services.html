@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{% block title %}  Услуги {% endblock %}</h1>
+<div class="container mt-5 mb-3">
+    <div class="row">
+        {% for service in services %}
+        <div class="col-md-4">
+            <div class="card p-3 mb-2 border-primary">
+                <div class="card-header">
+                    <a href="{{ url_for('service', id_service=service['id_service']) }}">
+                        <b>Услуга # {{ service['id_service'] }}</b>
+                    </a>
+                </div>
+                <div class="card-body">
+                    <div class="card-body">
+                    <h5 class="card-title">{{ service['service_name'] }} <span class="badge bg-primary">{{
+                            service['type_service'] }} </span></h5>
+                    <span class="badge bg-success">Описание: {{ service['description'] }}</span>
+                    <span class="badge bg-success">Рекомендации: {{ service['recommendations'] }}</span>
+                </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

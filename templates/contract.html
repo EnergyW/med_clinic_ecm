@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% block title %} Прием # {{ contract['number'] }} от {{ contract['date'] }} {% endblock %}</h2>
+<span class="badge bg-warning">{{ contract['deal_type'] }}</span>
+{% if contract['deal_status']==False %}
+<span class="badge bg-success"> прием назначен </span>
+{% else %}
+<span class="badge bg-danger"> прием окончен </span>
+{% endif %}
+<hr>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">Позиция</th>
+            <th scope="col">Значение</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Стартовая цена</th>
+            <td>{{ contract['start_price'] }} ₽</th>
+        </tr>
+        <tr>
+            <td>Максимальная скидка</th>
+            <td>{{ contract['discount'] }} %</th>
+        </tr>
+        <tr>
+            <td>Цена сделки</th>
+            <td>{{ contract['finish_price'] }} ₽</th>
+        </tr>
+        <tr>
+            <td>Услуга</th>
+            <td>{{ contract['service_name'] }}, {{ contract['description'] }}, {{ contract['type_service'] }}</th>
+        </tr>
+        <tr>
+            <td>Код сотрудника</th>
+            <td>{{ contract['employee_id'] }} </th>
+        </tr>
+        <tr>
+            <td>Пациент</th>
+            <td>{{ contract['patient_name'] }}, номер страховки {{ contract['insurance_number'] }} </th>
+        </tr>
+    </tbody>
+</table>
+
+<div class="row">
+    <div class="col-auto">
+        <a href="{{ url_for('service', id_service=contract['id_service']) }}">
+            <button type="submit" class="btn btn-secondary"><i class="bi-clipboard-heart-fill"></i> Перейти к услуге</button>
+        </a>
+    </div>
+    <div class="col-auto">
+        <a href="{{ url_for('patient', patient_id=contract['id_patient']) }}">
+            <button type="submit" class="btn btn-secondary"><i class="bi-person-vcard-fill"></i> Перейти к пациенту</button>
+        </a>
+    </div>
+    <div class="col-auto">
+        <a href="{{ url_for('generate_contract', id_contract=contract['id_contract']) }}">
+            <button type="submit" class="btn btn-primary"><i class="bi-printer"></i> Скачать договор приема</button>
+        </a>
+    </div>
+</div>
+
+{% endblock %}
